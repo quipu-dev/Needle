@@ -5,10 +5,13 @@ from .protocols import FileHandlerProtocol
 
 
 class JsonHandler(FileHandlerProtocol):
+    """Standard handler for .json files."""
     def match(self, path: Path) -> bool:
+        """Checks if the handler can process a given file path based on its .json extension."""
         return path.suffix.lower() == ".json"
 
     def load(self, path: Path) -> Dict[str, Any]:
+        """Loads and parses a .json file."""
         try:
             with path.open("r", encoding="utf-8") as f:
                 data = json.load(f)

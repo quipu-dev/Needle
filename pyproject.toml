@@ -71,15 +71,6 @@ pythonpath = [
     "packages/pyneedle-spec/src",
 ]
 
-[tool.stitcher.targets.needle]
-scan_paths = [
-    "packages/pyneedle-spec/src",
-    "packages/pyneedle-pointer/src",
-    "packages/pyneedle-runtime/src",
-    "packages/pyneedle-bus/src",
-]
-stub_package = "packages/needle-stubs"
-
 [tool.pyright]
 include = ["packages", "tests"]
 extraPaths = [

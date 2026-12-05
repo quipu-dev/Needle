@@ -3,7 +3,12 @@ from needle.spec import OperatorProtocol, SemanticPointerProtocol
 
 
 class DictOperator(OperatorProtocol):
+    """
+    A Config Operator that provides values from an in-memory dictionary.
+    It automatically flavors (flattens) nested dictionaries upon initialization.
+    """
     def __init__(self, data: Dict[str, Any]):
+        """Initializes the operator with a source dictionary."""
         self._data = self._flatten(data)
 
     def _flatten(self, data: Dict[str, Any], prefix: str = "") -> Dict[str, Any]:
@@ -17,6 +22,7 @@ class DictOperator(OperatorProtocol):
         return items
 
     def __call__(self, key: Union[str, SemanticPointerProtocol]) -> Any:
+        """Retrieves a value from the dictionary using the string representation of the key."""
         # Check strict match first
         str_key = str(key)
         val = self._data.get(str_key)

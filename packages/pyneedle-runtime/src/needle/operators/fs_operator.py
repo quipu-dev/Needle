@@ -6,7 +6,19 @@ from .helpers.json_handler import JsonHandler
 
 
 class FileSystemOperator(OperatorProtocol):
+    """
+    A scanning Executor Operator that recursively loads resources from a directory.
+
+    It mimics the logic of the legacy FileSystemLoader:
+    1. Scans the root directory recursively.
+    2. Handles nested directories and __init__.json files.
+    3. Flattens the entire structure into a single key-value map during initialization.
+    """
     def __init__(self, root: Union[str, Path]):
+        """
+        Initializes the operator with a specific root directory.
+        This directory is usually a specific language folder (e.g., `.../assets/en`).
+        """
         self.root = Path(root)
         self._handler = JsonHandler()
         # The flat map of all resources: "cli.command.check.help" -> "Verify..."
@@ -44,5 +56,13 @@ class FileSystemOperator(OperatorProtocol):
         return ".".join(parts)
 
     def __call__(self, pointer: Union[str, SemanticPointerProtocol]) -> Optional[str]:
+        """
+        Resolves a pointer to a string value.
+
+        Example:
+        `op(L.app.title)` -> Loads `root/app.json` -> Returns value of key "title".
+
+        Returns `None` if the file does not exist or the key is not found.
+        """
         key = str(pointer)
         return self._data.get(key)

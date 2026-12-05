@@ -5,12 +5,20 @@ from .fs_operator import FileSystemOperator
 
 
 class I18NFactoryOperator(OperatorProtocol):
+    """
+    A Factory Operator that produces FileSystemOperators for specific languages.
+
+    It binds a root directory (e.g. `.../assets`) and, when called with a language 
+    pointer (e.g. `L.en`), returns a FileSystemOperator rooted at `.../assets/en`.
+    """
     def __init__(self, assets_root: Union[str, Path]):
+        """Initializes the factory with a base assets root directory."""
         self.assets_root = Path(assets_root)
 
     def __call__(
         self, lang_pointer: Union[str, SemanticPointerProtocol]
     ) -> FileSystemOperator:
+        """Generates a FileSystemOperator for the requested language."""
         # Resolve pointer to lang code string: L.en -> "en"
         lang_code = str(lang_pointer)
 

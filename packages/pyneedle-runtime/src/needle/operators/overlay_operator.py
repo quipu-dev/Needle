@@ -3,10 +3,16 @@ from needle.spec import OperatorProtocol, SemanticPointerProtocol
 
 
 class OverlayOperator(OperatorProtocol):
+    """
+    A pure composition operator that delegates to a list of child operators.
+    It returns the first non-None result found.
+    """
     def __init__(self, operators: List[OperatorProtocol]):
+        """Initializes with a prioritized list of operators (first has highest priority)."""
         self.operators = operators
 
     def __call__(self, key: Union[str, SemanticPointerProtocol]) -> Any:
+        """Iterates through child operators and returns the first non-None result."""
         # Stringify once for efficiency if children expect string
         # But OperatorProtocol allows Any, so we pass raw key mostly?
         # Standard convention for Executor Operators is to expect SemanticPointer/str.
